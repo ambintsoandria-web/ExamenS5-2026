@@ -58,6 +58,14 @@ Client A                    Base de données                    Client B
    |                              |--- Vérifier disponibilité ---->|
    |                              |--- déjà occupée -------------->|
 
+### Question bonus : le déclencheur remplace-t-il BEGIN IMMEDIATE ?
+
+Non. Le déclencheur refuse une insertion en conflit, même si elle contourne le code PHP.
+`BEGIN IMMEDIATE` verrouille les écritures dès le début de la transaction : la vérification
+de disponibilité et l'insertion restent ensemble, sans qu'un autre client réserve entre les deux.
+Le déclencheur protège l'insertion ; la transaction protège l'ensemble des opérations et reste exigée par R15.
+La démonstration avec deux INSERT directs se lance avec `php bonus-test.php`.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

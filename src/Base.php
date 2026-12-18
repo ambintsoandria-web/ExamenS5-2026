@@ -20,6 +20,7 @@ final class Base
             $db->exec(file_get_contents(self::RACINE . '/schema.sql'));
             $db->exec(file_get_contents(self::RACINE . '/seed.sql'));
         }
+        $db->exec(file_get_contents(self::RACINE . '/bonus-declencheur.sql'));
         return $db;
     }
 
@@ -28,6 +29,7 @@ final class Base
     {
         $db = self::connexion('sqlite::memory:');
         $db->exec(file_get_contents(self::RACINE . '/schema.sql'));
+        $db->exec(file_get_contents(self::RACINE . '/bonus-declencheur.sql'));
         return $db;
     }
 
