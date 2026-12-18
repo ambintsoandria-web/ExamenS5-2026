@@ -20,8 +20,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 11h25 | ChatGPT | Condition de chevauchement de deux périodes | Modifiée | J’ai remplacé `<=` par `<` | relecture | |
-| 2 | 14h39 | ChatGPT | Génération du code SQLite | gardée | | relecture | a4d919e |
-| 3 | 13h41 | ChatGPT | Arrondissement | modifiée | Adaptation à mon cas | jeu d’essai | 366e955 |
+| 2 | 13h41 | ChatGPT | Arrondissement | modifiée | Adaptation à mon cas | jeu d’essai | 366e955 |
+| 3 | 14h39 | ChatGPT | Génération du code SQLite | gardée | | relecture | a4d919e |
+| 4 | 16:05 | ChatGPT | Génération de concurrence.php | gardée | | exécution | 0ab71f7 |
 
 ## Bilan personnel (trois à cinq lignes)
 
