@@ -37,6 +37,14 @@ R13 utilise les seuils hors haute saison. Le doublement des seuils relève de R1
 1. Deux périodes se chevauchent si: `date_debut_1 < date_fin_2 && date_debut_2 < date_fin_1`
 2. 
 
+### Question bonus : le déclencheur remplace-t-il BEGIN IMMEDIATE ?
+
+Non. Le déclencheur refuse une insertion en conflit, même si elle contourne le code PHP.
+`BEGIN IMMEDIATE` verrouille les écritures dès le début de la transaction : la vérification
+de disponibilité et l'insertion restent ensemble, sans qu'un autre client réserve entre les deux.
+Le déclencheur protège l'insertion ; la transaction protège l'ensemble des opérations et reste exigée par R15.
+La démonstration avec deux INSERT directs se lance avec `php bonus-test.php`.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

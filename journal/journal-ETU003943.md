@@ -26,6 +26,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 14h18 | 1 | Correction logique | 79d906d |  | Correction fonction valdiation Date |
 | 7 | 18/12 14h56 | 3 | Ajout de pénalité | e41c816 |  24 → 27 décembre 2027 : refus (5 nuits minimum)  | Mise en place de la fonction MinimumNuits |
 | 8 | 18/12 15h54 | 3 | Ajout du doublage des coefficients en hautes saisons | 55d546e |  24 → 27 décembre 2027 : refus (5 nuits minimum)  | Mise en place de la fonction MinimumNuits |
+| 7 | 18/12 14h56 | bonus | Ajout du script sql trigger | e41c816 |  24 → 27 décembre 2027 : refus (5 nuits minimum)  | Mise en place de la fonction MinimumNuits |
 
 ## Relectures croisées
 
