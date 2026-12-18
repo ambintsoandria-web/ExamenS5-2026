@@ -17,7 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 |  |  |  |  |  |  |
+| 0 | 18/12 11h38 | 1 | Controle des dates | 022ce7f | Arrivée : 27/12 et départ : 28/12, refus | Création de la classe Validation |
 | 1 | | | | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
