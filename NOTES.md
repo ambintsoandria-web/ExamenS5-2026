@@ -1,13 +1,13 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** ANDRIANJAFINIAINA Mitty Ambinintsoa (A) et RANDRIANTSEHENO Tokiniaina (B)
+**Groupe / classe :** P18A
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | R1, R3, R4 | R2 |
 | 2 | | |
 | 3 | | |
 
@@ -29,7 +29,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. Deux périodes se chevauchent si: `date_debut_1 < date_fin_2 && date_debut_2 < date_fin_1`
 2. 
 
 ## Bogue le plus instructif
