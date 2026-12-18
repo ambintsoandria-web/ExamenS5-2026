@@ -246,4 +246,39 @@ final class Reservation
 
         return null;
     }
+
+    public static function getDateArriveeLibre($db, $id_bungalow, $nuits, $date_debut)
+    {
+        $aujourdhui = jourDuFormulaire();
+
+        $sql = "
+            SELECT r.depart as depart
+            FROM reservation r
+            WHERE r.id_bungalow = :id_bungalow
+              AND r.depart >= :debut
+              AND r.depart < date(:aujourdhui, '+1 year')
+            ORDER BY r.depart
+        ";
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute([
+            ':id_bungalow' => $id_bungalow,
+            ':aujourdhui' => $aujourdhui,
+            ':debut' => $date_debut
+        ]);
+        $lignes = $stmt->fetchAll();
+
+        if (count($lignes) == 0) return $date_debut;
+
+        if ($lignes[0]['depart'] > $date_debut) {
+            $nbChevauchement = Reservation::nombreChevauchement($db, $date_debut, Dates::ajouter($date_debut, (int) $nuits + 1));
+            if ($nbChevauchement == 0) return $date_debut;
+        }
+
+        foreach ($lignes as $l) {
+            $nbChevauchement = Reservation::nombreChevauchement($db, $l['depart'], Dates::ajouter($l['depart'], (int) $nuits + 1));
+            if ($nbChevauchement == 0) return $l['depart'];
+        }
+        return null;
+    }
 }

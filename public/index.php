@@ -4,6 +4,8 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+Flight::set('flight.log_errors', true);
+
 use Bungalows\Base;
 use Bungalows\Validation;
 use Bungalows\Reservation;
@@ -43,12 +45,14 @@ function devis(): void
             (int) $bungalow['capacite']
         ));
     }
-    $nbChevauchement = Reservation::nombreChevauchement($db, $saisie['arrivee'], $saisie['depart']);
-    if ($nbChevauchement > 0) {
-        $erreurs[] = 'Cette réservation chevauche avec ' . $nbChevauchement . ' autre(s) réservation(s)';
-    }
-    if (!Reservation::enDehorsDeFermeture($db, $saisie['arrivee'], $saisie['depart'])) {
-        $erreurs[] = 'Cette réservation chevauche avec une période de fermeture';
+    if ($erreurs === []) {
+        $nbChevauchement = Reservation::nombreChevauchement($db, $saisie['arrivee'], $saisie['depart']);
+        if ($nbChevauchement > 0) {
+            $erreurs[] = 'Cette réservation chevauche avec ' . $nbChevauchement . ' autre(s) réservation(s)';
+        }
+        if (!Reservation::enDehorsDeFermeture($db, $saisie['arrivee'], $saisie['depart'])) {
+            $erreurs[] = 'Cette réservation chevauche avec une période de fermeture';
+        }
     }
 
     $lignes = [];
@@ -75,11 +79,11 @@ function devis(): void
         $total = $net + $taxe;
         $acompte = Reservation::calculerAcompte($net, $saisie['arrivee']);
 
-        $lignes[] = ['Remise', $remise];
-        $lignes[] = ['Total net', $net];
-        $lignes[] = ['Taxe de séjour', $taxe];
-        $lignes[] = ['Total', $total];
-        $lignes[] = ['Acompte', $acompte];
+        $lignes[] = ['Remise', (int) $remise];
+        $lignes[] = ['Total net', (int) $net];
+        $lignes[] = ['Taxe de séjour', (int) $taxe];
+        $lignes[] = ['Total', (int) $total];
+        $lignes[] = ['Acompte', (int) $acompte];
     }
     page([
         'saisie' => $saisie,
@@ -134,6 +138,33 @@ function annuler(int $id): void
     }
 }
 
+function arriveeLibre(): void
+{
+    $db = Base::ouvrir();
+    $d = Flight::request()->query;
+
+    $id_bungalow = (int) $d->id_bungalow;
+    $nuits = (int) $d->nuits;
+    $date_debut = (string) $d->date_debut;
+
+    $date_arrivee = Reservation::getDateArriveeLibre($db, $id_bungalow, $nuits, $date_debut);
+
+    $ligne = "";
+    if ($date_arrivee === null) {
+        $ligne = "Aucun";
+    }
+    else {
+        $ligne = $date_arrivee;
+    }
+    page([
+        'resultat' => [
+            'lignes' => [
+                ["Date d’arrivée disponible", $ligne],
+            ],
+        ],
+    ]);
+}
+
 function page(array $extra = []): void
 {
     $db = Base::ouvrir();
@@ -173,5 +204,6 @@ Flight::route('GET /', fn() => page());
 Flight::route('POST /devis', fn() => devis());
 Flight::route('POST /reserver', fn() => reserver());
 Flight::route('POST /annuler/@id', fn($id) => annuler((int) $id));
+Flight::route('GET /arrivee-libre', fn() => arriveeLibre());
 
 Flight::start();
