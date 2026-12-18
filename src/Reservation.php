@@ -129,4 +129,13 @@ final class Reservation
 
         return round($sousTotal * $remise / 100.0);
     }
+
+    public static function calculerTaxeDeSejour($adultes, $arrivee, $depart)
+    {
+        $nbNuits = Dates::ecartJours($arrivee, $depart) - 1;
+        $nbNuitTaxe = min($nbNuits, 7);
+
+        $taxe = 2000 * $adultes * $nbNuitTaxe;
+        return $taxe;
+    }
 }
