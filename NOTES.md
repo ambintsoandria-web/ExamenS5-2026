@@ -35,7 +35,28 @@ R13 utilise les seuils hors haute saison. Le doublement des seuils relève de R1
 ## Réponses aux questions
 
 1. Deux périodes se chevauchent si: `date_debut_1 < date_fin_2 && date_debut_2 < date_fin_1`
-2. 
+2. La disponibilité doit accepter une arrivée le jour d’un départ, car le client part souvent le matin, et le nouveau arrive souvent l’après midi.
+3. « non cumulable »: on ne peut pas avoir 2 remises. « non applicable »: il ne reçoit pas la remise car les conditions ne sont pas satisfaites.
+4. 14 nuits * 2 000 Ar/nuit = 28 000 Ar
+5. Les pénalités sont différentes selon la saison.
+6. Elle perd le client et les sommes d’argent qu’elle avait déjà gagné.
+7. `BEGIN IMMEDIATE` empêche 2 écritures en même temps.
+Client A                    Base de données                    Client B
+   |                              |                                |
+   |--- BEGIN IMMEDIATE --------->|                                |
+   |<------ Verrou obtenu --------|                                |
+   |                              |<--- BEGIN IMMEDIATE -----------|
+   |                              |------ Attente ---------------->|
+   |                              |                                |
+   |--- Vérifier disponibilité -->|                                |
+   |<------ Libre ----------|                                      |
+   |                              |                                |
+   |--- Insérer réservation ----->|                                |
+   |--- COMMIT ------------------>|                                |
+   |                              |                                |
+   |                              |<--- Transaction autorisée -----|
+   |                              |--- Vérifier disponibilité ---->|
+   |                              |--- déjà occupée -------------->|
 
 ## Bogue le plus instructif
 

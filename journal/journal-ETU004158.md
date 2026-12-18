@@ -19,8 +19,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 12h20 | 1 | Vérification de la disponibilité (R2) | `4b2e511` | Vanille : 2 → 4 mars 2027 : refus | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 2 | 18/12 13h29 | 2 | Remises (R8, R9, R10) | 48ad3fd | | |
+| 3 | 18/12 13h41 | 2 | Taxe et acompte (R11, R12) | 366e955 | | |
+| 4 | 18/12 13h41 | 3 | POST /reserver (R15) | 516f751 | | |
 
 ## Relectures croisées
 
@@ -29,13 +30,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | 78af6aa | aucun | |
-| 2 | | | |
+| 2 | a4d919e | aucun | |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
+| 1 | `niveau-1` | 39e6b50 |
+| 2 | `niveau-2` | a4d919e |
 | 3 | `niveau-3` | |
