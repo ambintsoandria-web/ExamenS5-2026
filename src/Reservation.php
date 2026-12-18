@@ -30,4 +30,19 @@ final class Reservation
 
         return $ligne['nb'] == 0;
     }
+
+    public static function appliquerRemiseDeLongueDuree($prix, $arrivee, $depart)
+    {
+        $pctRemise7nuits = 10;
+        $pctRemise14nuits = 15;
+
+        $nbNuits = Dates::ecartJours($arrivee, $depart) - 1;
+
+        if ($nbNuits >= 14) {
+            return $prix * $pctRemise14nuits / 100.0;
+        }
+        else if ($nbNuits >= 7) {
+            return $prix * $pctRemise7nuits / 100.0;
+        }
+    }
 }
