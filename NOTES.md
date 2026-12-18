@@ -25,7 +25,12 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| 14 jours ou plus (28 ou plus en haute saison) | 0 % | 0 % |
+| 7 à 13 jours (14 à 27 en haute saison) | 30 % | 30 % |
+| 2 à 6 jours (4 à 13 en haute saison) | 70 % | 70 % |
+| Moins de 2 jours (moins de 4 en haute saison), arrivée dépassée comprise | 100 % | 100 % |
+
+R13 utilise les seuils hors haute saison. Le doublement des seuils relève de R14.
 
 ## Réponses aux questions
 

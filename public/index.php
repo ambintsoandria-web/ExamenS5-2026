@@ -9,6 +9,7 @@ use Bungalows\Validation;
 use Bungalows\Reservation;
 use Bungalows\Dates;
 use Bungalows\Tarification;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -89,6 +90,26 @@ function devis(): void
         'message' => null,
     ]);
 }
+function annuler(int $id): void
+{
+    try {
+        $resultat = Annulation::annuler(Base::ouvrir(), $id, jourDuFormulaire());
+
+        page([
+            'message' => ['type' => 'ok', 'texte' => 'La réservation a été annulée.'],
+            'resultat' => [
+                'lignes' => [
+                    ["Pénalité d'annulation", $resultat['penalite']],
+                    ['Remboursement', $resultat['remboursement']],
+                    ['Reste dû', $resultat['reste_du']],
+                ],
+            ],
+        ]);
+    } catch (InvalidArgumentException $erreur) {
+        page(['message' => ['type' => 'erreur', 'texte' => $erreur->getMessage()]]);
+    }
+}
+
 function page(array $extra = []): void
 {
     $db = Base::ouvrir();
@@ -126,10 +147,10 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn() => page());
 Flight::route('POST /devis', fn() => devis());
+Flight::route('POST /annuler/@id', fn($id) => annuler((int) $id));
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();
