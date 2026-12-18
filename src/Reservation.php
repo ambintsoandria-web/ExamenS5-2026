@@ -31,7 +31,7 @@ final class Reservation
         return $ligne['nb'] == 0;
     }
 
-    public static function getRemiseDeLongueDuree($prix, $arrivee, $depart)
+    public static function getRemiseDeLongueDuree($arrivee, $depart)
     {
         $pctRemise7nuits = 10;
         $pctRemise14nuits = 15;
@@ -39,10 +39,10 @@ final class Reservation
         $nbNuits = Dates::ecartJours($arrivee, $depart) - 1;
 
         if ($nbNuits >= 14) {
-            return $prix * $pctRemise14nuits / 100.0;
+            return $pctRemise14nuits;
         }
         else if ($nbNuits >= 7) {
-            return $prix * $pctRemise7nuits / 100.0;
+            return $pctRemise7nuits;
         }
         else {
             return 0;
@@ -96,7 +96,7 @@ final class Reservation
         return $ligne['nb'];
     }
 
-    public static function getRemiseDeFidelite($email, $prix)
+    public static function getRemiseDeFidelite($email)
     {
         $nbSejours = Reservation::nombreDeSejoursTermines($email);
 
@@ -104,13 +104,29 @@ final class Reservation
         $pctRemise5sejours = 8;
 
         if ($nbSejours >= 5) {
-            return $prix * $pctRemise5sejours / 100.0;
+            return $pctRemise5sejours;
         }
         else if ($nbSejours >= 2) {
-            return $prix * $pctRemise2sejours / 100.0;
+            return $pctRemise2sejours;
         }
         else {
             return 0;
         }
+    }
+
+    public static function calculerRemise($sousTotal, $arrivee, $depart, $email)
+    {
+        $remiseDeLongueDuree = Reservation::getRemiseDeLongueDuree($arrivee, $depart);
+        $remiseDeFidelite = Reservation::getRemiseDeFidelite($email);
+
+        $remise = 0;
+        if ($remiseDeFidelite == $remiseDeLongueDuree) {
+            $remise = $remiseDeLongueDuree;
+        }
+        else {
+            $remise = max($remiseDeFidelite, $remiseDeLongueDuree);
+        }
+
+        return round($sousTotal * $remise / 100.0);
     }
 }
