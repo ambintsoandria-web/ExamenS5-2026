@@ -65,23 +65,24 @@ final class Reservation
               AND NOT (
                   -- Haute saison : du 15 juillet au 15 septembre inclus
                   (
-                      r.arrivee <= STR_TO_DATE(CONCAT(YEAR(r.arrivee), '-09-15'), '%Y-%m-%d')
-                      AND r.depart > STR_TO_DATE(CONCAT(YEAR(r.arrivee), '-07-15'), '%Y-%m-%d')
+                      r.arrivee <= date(printf('%04d-09-15', strftime('%Y', r.arrivee)))
+                      AND r.depart > date(printf('%04d-07-15', strftime('%Y', r.arrivee)))
                   )
 
                   OR
 
-                  -- Haute saison : du 15 décembre au 5 janvier inclus
+                  -- Haute saison : du 15 décembre au 31 décembre
                   (
-                      r.arrivee <= STR_TO_DATE(CONCAT(YEAR(r.arrivee), '-12-31'), '%Y-%m-%d')
-                      AND r.depart > STR_TO_DATE(CONCAT(YEAR(r.arrivee), '-12-15'), '%Y-%m-%d')
+                      r.arrivee <= date(printf('%04d-12-31', strftime('%Y', r.arrivee)))
+                      AND r.depart > date(printf('%04d-12-15', strftime('%Y', r.arrivee)))
                   )
 
                   OR
 
+                  -- Haute saison : du 1er au 5 janvier
                   (
-                      r.arrivee <= STR_TO_DATE(CONCAT(YEAR(r.depart), '-01-05'), '%Y-%m-%d')
-                      AND r.depart > STR_TO_DATE(CONCAT(YEAR(r.depart), '-01-01'), '%Y-%m-%d')
+                      r.arrivee <= date(printf('%04d-01-05', strftime('%Y', r.depart)))
+                      AND r.depart > date(printf('%04d-01-01', strftime('%Y', r.depart)))
                   )
               )
         ";
