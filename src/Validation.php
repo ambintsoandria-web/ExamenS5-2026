@@ -4,6 +4,24 @@ namespace Bungalows;
 
 class Validation
 {
+    public static function validerCapacite($adultes, $enfants, $capacite): array
+    {
+        $erreurs = [];
+        if (!is_numeric($adultes) || !is_numeric($enfants)) {
+            $erreurs[] = "Le nombre d'adultes et d'enfants doit être un nombre.";
+            return $erreurs;
+        }
+        if ($adultes < 0 || $enfants < 0) {
+            $erreurs[] = "Le nombre d'adultes et d'enfants ne peut pas être négatif.";
+            return $erreurs;
+        }
+        $count = $adultes + ceil($enfants / 2);
+        if ($count > $capacite) {
+            $erreurs[] = "La capacité du bungalow est de $capacite personnes, vous avez demandé pour $count personnes.";
+            return $erreurs;
+        }
+        return $erreurs;
+    }
     public static function validerDate($arrivee, $depart, $jour): array
     {
         $erreurs = [];

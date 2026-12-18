@@ -18,6 +18,7 @@ Flight::set('flight.views.path', __DIR__ . '/../app/views');
  */
 function devis(): void
 {
+    $db = Base::ouvrir();
     $saisie = demande();
     $jour = jourDuFormulaire();
 
@@ -26,7 +27,18 @@ function devis(): void
         $saisie['depart'],
         $jour
     );
-
+    $query = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+    $query->execute([$saisie['id_bungalow']]);
+    $bungalow = $query->fetch();
+    if (!$bungalow) {
+        $erreurs[] = "Le bungalow demandé n'existe pas.";
+    } else {
+        $erreurs = array_merge($erreurs, Validation::validerCapacite(
+            $saisie['adultes'],
+            $saisie['enfants'],
+            (int) $bungalow['capacite']
+        ));
+    }
     page([
         'saisie' => $saisie,
         'resultat' => [
