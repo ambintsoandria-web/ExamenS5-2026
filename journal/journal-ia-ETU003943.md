@@ -20,8 +20,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | 18/12 13h13 | Deepseek | Correction de la fonction devis à cause de l'erreur | modifiée | ecriture de if ($erreurs === [])| erreur disparue | e715516 |
 | 1 | 18/12 13h44| Deepseek | Correction du resultat |modifiée | remplacement de "" par '' | 24/12/2026 à 26/12/2026  | nombre minimum de nuits : 5 |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 2 | 19/12| 16h28 | Deepseek | Aide avec la création du script niveau syntaxe | | | fb3c27d |
+| 3 | | | | | | ||
 
 ## Bilan personnel (trois à cinq lignes)
 
