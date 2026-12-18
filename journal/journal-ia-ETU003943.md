@@ -26,9 +26,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
+- L'ia s'est trompé lors du niveau 1 lors de la logique de la date d'arrivée et de la date de départ
 2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
-
+- elle m'a permis de comprendre certaines logiques métiers dans le code , corriger certaines fautes impossible à voir humainement 
+comme les signes >= et >
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : 
+- La regle que je sais expliquer sans elle est : R1 
 ## Déclaration
 
 - [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.

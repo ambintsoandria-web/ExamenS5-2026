@@ -8,13 +8,23 @@ use PDO;
 
 class Annulation
 {
-    public static function penalite(int $net, int $joursAvantArrivee): int
+    public static function penalite(int $net, int $joursAvantArrivee, bool $hauteSaison = false): int
     {
-        if ($joursAvantArrivee >= 14) {
+        $joursSansPenalite = 14;
+        $joursPour30Pourcent = 7;
+        $joursPour70Pourcent = 2;
+
+        if ($hauteSaison) {
+            $joursSansPenalite = 28;
+            $joursPour30Pourcent = 14;
+            $joursPour70Pourcent = 4;
+        }
+
+        if ($joursAvantArrivee >= $joursSansPenalite) {
             $pourcentage = 0;
-        } elseif ($joursAvantArrivee >= 7) {
+        } elseif ($joursAvantArrivee >= $joursPour30Pourcent) {
             $pourcentage = 30;
-        } elseif ($joursAvantArrivee >= 2) {
+        } elseif ($joursAvantArrivee >= $joursPour70Pourcent) {
             $pourcentage = 70;
         } else {
             $pourcentage = 100;
@@ -55,7 +65,9 @@ class Annulation
         $net = (int) $reservation['net'];
         $verse = (int) $reservation['verse'];
 
-        $penalite = self::penalite($net, $jours);
+        // Seule la nuit d'arrivée détermine la saison de l'annulation.
+        $hauteSaison = Tarification::saison($reservation['arrivee']) === 150;
+        $penalite = self::penalite($net, $jours, $hauteSaison);
         $remboursement = self::remboursement($verse, $penalite);
         $resteDu = self::resteDu($verse, $penalite);
 

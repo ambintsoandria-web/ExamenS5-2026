@@ -24,6 +24,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 13h13 | 2 | Tarifs du weekend| c648038 | 18/12/2026 à 18/03/2026, 2 adultes et 1 enfant | Calcul du prix ajout de la disivion par 10000 |
 | 5 | 18/12 14h00 | 2 | Séjour minimal| b63b64c |  24 → 27 décembre 2027 : refus (5 nuits minimum)  | Mise en place de la fonction MinimumNuits |
 | 6 | 18/12 14h18 | 1 | Correction logique | 79d906d |  | Correction fonction valdiation Date |
+| 7 | 18/12 14h56 | 3 | Ajout de pénalité | e41c816 |  24 → 27 décembre 2027 : refus (5 nuits minimum)  | Mise en place de la fonction MinimumNuits |
+
 
 ## Relectures croisées
 
