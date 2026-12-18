@@ -9,14 +9,23 @@ class Tarification
         $total = 0;
 
         foreach (Dates::nuits($arrivee, $depart) as $nuit) {
-            $pourcentage = self::saison($nuit);
-            $prix = intdiv($prixBase * $pourcentage + 50, 100);
+            $saison = self::saison($nuit);
+            $weekend = self::estWeekend($nuit) ? 120 : 100;
+
+            $prix = intdiv($prixBase * $saison * $weekend + 5000, 10000);
+
             $total += $prix;
         }
 
         return $total;
     }
 
+    public static function estWeekend(string $date): bool
+    {
+        $jour = (int) date('N', strtotime($date));
+
+        return $jour === 5 || $jour === 6;
+    }
     public static function saison($date): int
     {
         $moisJour = substr($date, 5);
