@@ -53,6 +53,14 @@ function devis(): void
     $lignes = [];
 
     if ($erreurs === []) {
+        $minimum = Tarification::minimumNuits($saisie['arrivee'], $saisie['depart']);
+        $nombreNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+
+        if ($nombreNuits < $minimum) {
+            $erreurs[] = "Le nombre de nuit minimum est : " . $minimum;
+        }
+
+        //monimum nuit eto ann
         $sousTotal = Tarification::total(
             $saisie['arrivee'],
             $saisie['depart'],

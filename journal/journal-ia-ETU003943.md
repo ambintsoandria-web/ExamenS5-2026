@@ -1,7 +1,7 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
+**Nom et prénom :** ANDRIANJAFINIAINA Mitty Ambinintsoa
+**Numéro étudiant :** ETU003943
 **Binôme avec :** NOM Prénom (ETU0000)
 
 ## Règle
@@ -18,8 +18,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
+| 0 | 18/12 13h13 | Deepseek | Correction de la fonction devis à cause de l'erreur | modifiée | ecriture de if ($erreurs === [])| erreur disparue | e715516 |
+| 1 | 18/12 13h44| Deepseek | Correction du resultat |modifiée | remplacement de "" par '' | 24/12/2026 à 26/12/2026  | nombre minimum de nuits : 5 |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
@@ -31,5 +31,5 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
