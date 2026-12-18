@@ -45,7 +45,7 @@ class Validation
             $erreurs[] = "La durée du séjour ne peut pas dépasser 30 jours.";
             return $erreurs;
         }
-        if (Dates::lire($arrivee) && Dates::lire($jour) && Dates::ecartJours($jour, $arrivee) > 0) {
+        if (Dates::lire($arrivee) && Dates::lire($jour) && Dates::ecartJours($jour, $arrivee) < 0) {
             $erreurs[] = "La date d'arrivée ne peut pas être avant la date du jour.";
             return $erreurs;
         }
