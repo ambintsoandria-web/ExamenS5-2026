@@ -19,8 +19,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | 18/12 11h38 | 1 | Controle des dates | 41b72f6 | Arrivée : 27/12 et départ : 28/12, refus | Création de la classe Validation |
 | 1 | 18/12 11h56 | 1 | Controle de la capacité | 36f6b97 | 2 adultes et 1 enfant, refus pour Vanille | Implémentation de la méthode validerCapacite |
-| 2 | 18/12 12h07 | 1 |  Ajout du controle du nombre de nuits et 1 adulte minimum | 78af6aa | 18/12/2026 à 18/03/2026 refus |Ajout du contrôle du nombre de nuits et 1 adulte minimum |
-| 3 | | | | | | |
+| 2 | 18/12 12h07 | 1 | Ajout du controle du nombre de nuits et 1 adulte minimum | 78af6aa | 18/12/2026 à 18/03/2026 refus |Ajout du contrôle du nombre de nuits et 1 adulte minimum |
+| 3 | 18/12 13h00 | 1 | Calcul du prix total avec saisons | e715516 | 18/12/2026 à 18/03/2026, 2 adultes et 1 enfant | Implémentation de la méthode calculerPrixTotal avec la saison |
+| 4 | 18/12 13h13 | 1 | Tarifs du weekend| c648038 | 18/12/2026 à 18/03/2026, 2 adultes et 1 enfant | Calcul du prix ajout de la disivion par 10000 |
 
 ## Relectures croisées
 

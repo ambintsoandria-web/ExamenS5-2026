@@ -19,7 +19,20 @@ class Tarification
 
         return $total;
     }
-
+    public static function minimumNuits($arrivee, $depart): int
+    {
+        $minimum = 1;
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $moisJour = substr($nuit, 5);
+            if ($moisJour >= '12-24' || $moisJour === '01-01') {
+                return 5;
+            }
+            if (self::saison($nuit) === 150) {
+                $minimum = 3;
+            }
+        }
+        return $minimum;
+    }
     public static function estWeekend(string $date): bool
     {
         $jour = (int) date('N', strtotime($date));
