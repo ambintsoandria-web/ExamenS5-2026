@@ -7,6 +7,8 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Validation;
 use Bungalows\Reservation;
+use Bungalows\Dates;
+use Bungalows\Tarification;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -47,10 +49,22 @@ function devis(): void
     if (!Reservation::enDehorsDeFermeture($saisie['arrivee'], $saisie['depart'])) {
         $erreurs[] = 'Cette réservation chevauche avec une période de fermeture';
     }
+
+    $lignes = [];
+
+    if ($erreurs === []) {
+        $sousTotal = Tarification::total(
+            $saisie['arrivee'],
+            $saisie['depart'],
+            (int) $bungalow['prix_base']
+        );
+        $lignes[] = ['Sous-total selon les saisons', $sousTotal];
+    }
     page([
         'saisie' => $saisie,
         'resultat' => [
             'erreurs' => $erreurs,
+            'lignes' => $lignes,
         ],
         'message' => null,
     ]);
