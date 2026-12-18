@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Validation;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -38,6 +39,13 @@ function devis(): void
             $saisie['enfants'],
             (int) $bungalow['capacite']
         ));
+    }
+    $nbChevauchement = Reservation::nombreChevauchement($saisie['arrivee'], $saisie['depart']);
+    if ($nbChevauchement > 0) {
+        $erreurs[] = 'Cette réservation chevauche avec ' . $nbChevauchement . ' autre(s) réservation(s)';
+    }
+    if (!Reservation::enDehorsDeFermeture($saisie['arrivee'], $saisie['depart'])) {
+        $erreurs[] = 'Cette réservation chevauche avec une période de fermeture';
     }
     page([
         'saisie' => $saisie,
