@@ -2,7 +2,7 @@
 
 **Nom et prénom :** ANDRIANJAFINIAINA Mitty Ambinintsoa
 **Numéro étudiant :** ETU003943
-**Binôme avec :** NOM Prénom (ETU0000)
+**Binôme avec :** RANDRIANTSEHENO Tokiniaina (ETU004158)
 
 ## Mode d'emploi
 
@@ -25,7 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 14h00 | 2 | Séjour minimal| b63b64c |  24 → 27 décembre 2027 : refus (5 nuits minimum)  | Mise en place de la fonction MinimumNuits |
 | 6 | 18/12 14h18 | 1 | Correction logique | 79d906d |  | Correction fonction valdiation Date |
 | 7 | 18/12 14h56 | 3 | Ajout de pénalité | e41c816 |  24 → 27 décembre 2027 : refus (5 nuits minimum)  | Mise en place de la fonction MinimumNuits |
-
+| 8 | 18/12 15h54 | 3 | Ajout du doublage des coefficients en hautes saisons | 55d546e |  24 → 27 décembre 2027 : refus (5 nuits minimum)  | Mise en place de la fonction MinimumNuits |
 
 ## Relectures croisées
 
@@ -37,7 +37,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 0c46832 | Aucun | |
 | 3 | a35c567 | Aucun | |
 | 3 | 4b2e511 | Aucun | |
-
+| 4 | 39e6b50 | Aucun | |
+| 5 | 77f65ae | Aucun | |
+| 6 | fea5bcb | Aucun | |
+| 7 | a75fd8a | Aucun | |
+| 8 | 48ad3fd | Aucun | |
+| 9 | d9bb6ea | Aucun | |
+| 10 | 366e955 | Aucun | |
+| 11 | 31a8b57 | Aucun | |
 
 ## Étiquettes de fin de niveau posées par moi
 
