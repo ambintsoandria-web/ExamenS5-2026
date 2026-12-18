@@ -5,10 +5,8 @@ namespace Bungalows;
 
 final class Reservation
 {
-    public static function nombreChevauchement($arrivee, $depart, $id_ignore = 0)
+    public static function nombreChevauchement($db, $arrivee, $depart, $id_ignore = 0)
     {
-        $db = Base::ouvrir();
-
         $sql = "SELECT COUNT(*) as nb FROM reservation r WHERE id != :id_ignore AND r.statut = 'CONFIRMEE' AND r.arrivee < :depart AND :arrivee < r.depart";
 
         $stmt = $db->prepare($sql);
@@ -18,10 +16,8 @@ final class Reservation
         return $ligne['nb'];
     }
 
-    public static function enDehorsDeFermeture($arrivee, $depart)
+    public static function enDehorsDeFermeture($db, $arrivee, $depart)
     {
-        $db = Base::ouvrir();
-
         $sql = "SELECT COUNT(*) as nb FROM fermeture f WHERE f.debut < :depart AND :arrivee < f.fin";
 
         $stmt = $db->prepare($sql);
@@ -151,5 +147,103 @@ final class Reservation
             $acompte = $net;
         }
         return $acompte;
+    }
+
+    public static function valider($db, $saisie)
+    {
+        $jour = jourDuFormulaire();
+
+        $erreurs = Validation::validerDate(
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $jour
+        );
+        $query = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+        $query->execute([$saisie['id_bungalow']]);
+        $bungalow = $query->fetch();
+        if (!$bungalow) {
+            $erreurs[] = "Le bungalow demandé n'existe pas.";
+        } else {
+            $erreurs = array_merge($erreurs, Validation::validerCapacite(
+                $saisie['adultes'],
+                $saisie['enfants'],
+                (int) $bungalow['capacite']
+            ));
+        }
+        $nbChevauchement = Reservation::nombreChevauchement($db, $saisie['arrivee'], $saisie['depart']);
+        if ($nbChevauchement > 0) {
+            $erreurs[] = 'Cette réservation chevauche avec ' . $nbChevauchement . ' autre(s) réservation(s)';
+        }
+        if (!Reservation::enDehorsDeFermeture($db, $saisie['arrivee'], $saisie['depart'])) {
+            $erreurs[] = 'Cette réservation chevauche avec une période de fermeture';
+        }
+
+        $lignes = [];
+
+        if ($erreurs === []) {
+            $minimum = Tarification::minimumNuits($saisie['arrivee'], $saisie['depart']);
+            $nombreNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+
+            if ($nombreNuits < $minimum) {
+                $erreurs[] = "Le nombre de nuit minimum est : " . $minimum;
+            }
+
+            $sousTotal = Tarification::total(
+                $saisie['arrivee'],
+                $saisie['depart'],
+                (int) $bungalow['prix_base']
+            );
+
+            $remise = Reservation::calculerRemise($sousTotal, $saisie['arrivee'], $saisie['depart'], $saisie['email']);
+            $net = $sousTotal - $remise;
+            $taxe = Reservation::calculerTaxeDeSejour($saisie['adultes'], $saisie['arrivee'], $saisie['depart']);
+            $total = $net + $taxe;
+            $acompte = Reservation::calculerAcompte($net, $saisie['arrivee']);
+        }
+        return [
+            'erreurs' => $erreurs,
+            'net' => $net ?? 0,
+            'taxe' => $taxe ?? 0,
+            'acompte' => $acompte ?? 0
+        ];
+    }
+
+    public static function enregistrer($db, $id_bungalow, $nom_client, $email, $arrivee, $depart, $adultes, $enfants, $net, $taxe, $verse)
+    {
+        $aujourdhui = jourDuFormulaire();
+
+        $sql = "
+            INSERT INTO reservation(id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, net, taxe, verse, cree_le)
+            VALUES (:id_bungalow, :nom_client, :email, :arrivee, :depart, :adultes, :enfants, :net, :taxe, :verse, :cree_le)
+        ";
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute([
+            ':id_bungalow' => $id_bungalow,
+            ':nom_client' => $nom_client,
+            ':email' => $email,
+            ':arrivee' => $arrivee,
+            ':depart' => $depart,
+            ':adultes' => $adultes,
+            ':enfants' => $enfants,
+            ':net' => $net,
+            ':taxe' => $taxe,
+            ':verse' => $verse,
+            ':cree_le' => $aujourdhui
+        ]);
+    }
+
+    public static function validerEtEnregistrer($db, $saisie)
+    {
+        $outputValidation = Reservation::valider($db, $saisie);
+        if (isset($outputValidation['erreurs']) && count($outputValidation['erreurs']) > 0) {
+            return $outputValidation['erreurs'];
+        }
+        Reservation::enregistrer(
+            $db, $saisie['id_bungalow'], $saisie['nom_client'], $saisie['email'],
+            $saisie['arrivee'], $saisie['depart'], $saisie['adultes'], $saisie['enfants'],
+            $outputValidation['net'], $outputValidation['taxe'], $outputValidation['acompte']);
+
+        return null;
     }
 }

@@ -43,11 +43,11 @@ function devis(): void
             (int) $bungalow['capacite']
         ));
     }
-    $nbChevauchement = Reservation::nombreChevauchement($saisie['arrivee'], $saisie['depart']);
+    $nbChevauchement = Reservation::nombreChevauchement($db, $saisie['arrivee'], $saisie['depart']);
     if ($nbChevauchement > 0) {
         $erreurs[] = 'Cette réservation chevauche avec ' . $nbChevauchement . ' autre(s) réservation(s)';
     }
-    if (!Reservation::enDehorsDeFermeture($saisie['arrivee'], $saisie['depart'])) {
+    if (!Reservation::enDehorsDeFermeture($db, $saisie['arrivee'], $saisie['depart'])) {
         $erreurs[] = 'Cette réservation chevauche avec une période de fermeture';
     }
 
@@ -86,10 +86,34 @@ function devis(): void
         'resultat' => [
             'erreurs' => $erreurs,
             'lignes' => $lignes,
+            'reservable' => $erreurs === []
         ],
         'message' => null,
     ]);
 }
+
+function reserver(): void
+{
+    $db = Base::ouvrir();
+    $output = ['saisie' => demande()];
+    try {
+        $db->beginTransaction();
+        $erreurs = Reservation::validerEtEnregistrer($db, demande());
+        if ($erreurs !== null) {
+            $output['resultat'] = ['erreurs' => $erreurs];
+            throw new Exception();
+        }
+        $db->commit();
+        $output['message'] = ['type' => 'ok', 'texte' => 'La réservation a été enregistrée avec succès'];
+    } catch (Throwable $e) {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+        $output['message'] = ['type' => 'erreur', 'texte' => 'Une erreur s’est produite'];
+    }
+    page($output);
+}
+
 function annuler(int $id): void
 {
     try {
@@ -147,10 +171,7 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn() => page());
 Flight::route('POST /devis', fn() => devis());
+Flight::route('POST /reserver', fn() => reserver());
 Flight::route('POST /annuler/@id', fn($id) => annuler((int) $id));
-
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-//   POST /reserver       enregistre la réservation
 
 Flight::start();
