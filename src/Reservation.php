@@ -31,7 +31,7 @@ final class Reservation
         return $ligne['nb'] == 0;
     }
 
-    public static function appliquerRemiseDeLongueDuree($prix, $arrivee, $depart)
+    public static function getRemiseDeLongueDuree($prix, $arrivee, $depart)
     {
         $pctRemise7nuits = 10;
         $pctRemise14nuits = 15;
@@ -43,6 +43,74 @@ final class Reservation
         }
         else if ($nbNuits >= 7) {
             return $prix * $pctRemise7nuits / 100.0;
+        }
+        else {
+            return 0;
+        }
+    }
+
+    public static function nombreDeSejoursTermines($email)
+    {
+        $aujourdhui = jourDuFormulaire();
+
+        $db = Base::ouvrir();
+
+        $sql = "
+            SELECT COUNT(*) AS nb
+            FROM reservation r
+            WHERE TRIM(LOWER(r.email)) = TRIM(LOWER(:email))
+              AND r.statut = 'CONFIRMEE'
+              AND r.depart <= :aujourdhui
+
+              AND NOT (
+                  -- Haute saison : du 15 juillet au 15 septembre inclus
+                  (
+                      r.arrivee <= STR_TO_DATE(CONCAT(YEAR(r.arrivee), '-09-15'), '%Y-%m-%d')
+                      AND r.depart > STR_TO_DATE(CONCAT(YEAR(r.arrivee), '-07-15'), '%Y-%m-%d')
+                  )
+
+                  OR
+
+                  -- Haute saison : du 15 décembre au 5 janvier inclus
+                  (
+                      r.arrivee <= STR_TO_DATE(CONCAT(YEAR(r.arrivee), '-12-31'), '%Y-%m-%d')
+                      AND r.depart > STR_TO_DATE(CONCAT(YEAR(r.arrivee), '-12-15'), '%Y-%m-%d')
+                  )
+
+                  OR
+
+                  (
+                      r.arrivee <= STR_TO_DATE(CONCAT(YEAR(r.depart), '-01-05'), '%Y-%m-%d')
+                      AND r.depart > STR_TO_DATE(CONCAT(YEAR(r.depart), '-01-01'), '%Y-%m-%d')
+                  )
+              )
+        ";
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute([
+            ':email' => $email,
+            ':aujourdhui' => $aujourdhui
+        ]);
+        $ligne = $stmt->fetch();
+
+        return $ligne['nb'];
+    }
+
+    public static function getRemiseDeFidelite($email, $prix)
+    {
+        $nbSejours = Reservation::nombreDeSejoursTermines($email);
+
+        $pctRemise2sejours = 5;
+        $pctRemise5sejours = 8;
+
+        if ($nbSejours >= 5) {
+            return $prix * $pctRemise5sejours / 100.0;
+        }
+        else if ($nbSejours >= 2) {
+            return $prix * $pctRemise2sejours / 100.0;
+        }
+        else {
+            return 0;
         }
     }
 }
