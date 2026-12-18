@@ -59,6 +59,18 @@ function devis(): void
             (int) $bungalow['prix_base']
         );
         $lignes[] = ['Sous-total selon les saisons', $sousTotal];
+
+        $remise = Reservation::calculerRemise($sousTotal, $saisie['arrivee'], $saisie['depart'], $saisie['email']);
+        $net = $sousTotal - $remise;
+        $taxe = Reservation::calculerTaxeDeSejour($saisie['adultes'], $saisie['arrivee'], $saisie['depart']);
+        $total = $net + $taxe;
+        $acompte = Reservation::calculerAcompte($net, $saisie['arrivee']);
+
+        $lignes[] = ['Remise', $remise];
+        $lignes[] = ['Total net', $net];
+        $lignes[] = ['Taxe de séjour', $taxe];
+        $lignes[] = ['Total', $total];
+        $lignes[] = ['Acompte', $acompte];
     }
     page([
         'saisie' => $saisie,
