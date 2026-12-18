@@ -7,6 +7,10 @@ class Validation
     public static function validerCapacite($adultes, $enfants, $capacite): array
     {
         $erreurs = [];
+        if ($adultes <= 0) {
+            $erreurs[] = "Il faut au moin un adulte.";
+            return $erreurs;
+        }
         if (!is_numeric($adultes) || !is_numeric($enfants)) {
             $erreurs[] = "Le nombre d'adultes et d'enfants doit être un nombre.";
             return $erreurs;
@@ -35,6 +39,10 @@ class Validation
         }
         if (Dates::lire($arrivee) && Dates::lire($depart) && Dates::ecartJours($arrivee, $depart) <= 0) {
             $erreurs[] = "La date d'arrivée ne peut pas être après la date de départ.";
+            return $erreurs;
+        }
+        if (Dates::lire($arrivee) && Dates::lire($depart) && Dates::ecartJours($arrivee, $depart) > 30) {
+            $erreurs[] = "La durée du séjour ne peut pas dépasser 30 jours.";
             return $erreurs;
         }
         if (Dates::lire($arrivee) && Dates::lire($jour) && Dates::ecartJours($jour, $arrivee) > 0) {
