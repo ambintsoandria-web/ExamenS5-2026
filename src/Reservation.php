@@ -138,4 +138,17 @@ final class Reservation
         $taxe = 2000 * $adultes * $nbNuitTaxe;
         return $taxe;
     }
+
+    public static function calculerAcompte($net, $arrivee)
+    {
+        $aujourdhui = jourDuFormulaire();
+
+        $acompte = $net * 30 / 100.0;
+        $acompte = ceil($acompte / 1000) * 1000;
+
+        if (Dates::ecartJours($aujourdhui, $arrivee) < 7) {
+            $acompte = $net;
+        }
+        return $acompte;
+    }
 }
